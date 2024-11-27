@@ -1,0 +1,2 @@
+# Het concept 
+Het idee is om een visuele kaart te maken waarop je kan zien naar welke bestemmingen vanuit Schiphol wordt gevlogen. Elke bestemming zou als een punt op de kaart worden weergegeven, en bij het selecteren of hoveren over een land zouden de luchthavens en vluchtinformatie van dat land zichtbaar worden. Dit moet duidelijk en gebruiksvriendelijk zijn, zodat je snel inzicht krijgt in de verbindingen vanuit Schiphol.
