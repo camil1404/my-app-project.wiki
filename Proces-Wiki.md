@@ -39,7 +39,14 @@ Ik wilde twee verschillende GeoJSON-bestanden combineren om een meer gedetaillee
 
 Mijn doel was om de wereldkaart als achtergrond te gebruiken en de vliegvelden als interactief laag bovenop die kaart te plaatsen. Dit zou de gebruikers in staat stellen om zowel de geografische indeling van de wereld te zien, als de locaties van de luchthavens te verkennen. Het combineren van deze twee bestanden was niet zo eenvoudig als het gewoon laden van de data. Ik moest ervoor zorgen dat de coördinaten van de vliegvelden precies overeenkwamen met de juiste locatie op de wereldkaart.
 Uiteindelijk heb ik voor nog extra interactiviteit ervoor gezorgd dat waar de gebruiker overheen hovert het land onder de muis een andere kleur krijgt.
+'''
+// Load the geographical data and airport data
+const geoResponse = await fetch("/custom.geo.json");
+geoData = await geoResponse.json();
 
+const airportResponse = await fetch("/airport.geojson");
+airportData = await airportResponse.json();
+'''
 ## hover data toevoegen 
 
 Ik wilde ervoor zorgen dat de juiste gegevens van de landen en vliegvelden getoond werden wanneer ik er met de muis overheen hoverde. Dit zou de gebruikerservaring verbeteren door interactieve informatie te bieden zonder dat ze hoeven te klikken.
