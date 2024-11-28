@@ -65,7 +65,7 @@ Eerst gebruikte ik de GeoJSON-data van de luchthavens om de coördinaten van de 
 De eerste uitdaging kwam bij het tekenen van de lijnen. Mijn initiële poging was om eenvoudige SVG-lijnen te tekenen en deze met een standaard d3.transition()-animatie te laten groeien. Dit werkte echter niet zoals verwacht: de lijnen begonnen niet netjes vanaf Schiphol of bewogen op onvoorspelbare manieren. Na wat debugging realiseerde ik me dat de problemen vooral lagen in het werken met projectiecoördinaten en het combineren van animaties met de juiste data-binding.
 
 Om dit op te lossen, zorgde ik ervoor dat de lijnen eerst volledig op Schiphol begonnen, met zowel hun start- als eindpunt op dezelfde plek. Daarna gebruikte ik een transitie om de eindpunten naar de bestemmingen te laten bewegen. Hierbij heb ik een aangepaste overgangsfunctie toegepast met easeLinear, zodat de animatie vloeiend verliep. Tegelijkertijd implementeerde ik een schaal om de dikte van de lijnen aan te passen aan het aantal vluchten naar elke bestemming. Dit maakte de visualisatie niet alleen dynamisch maar ook informatief.
-'''bash'''
+
 
 function drawSimplePaths(svg) {
     if (!airportData || !flightData) return;
@@ -127,7 +127,6 @@ function drawSimplePaths(svg) {
     });
 }
 
-'''
 ## optimalisatie
 
 
