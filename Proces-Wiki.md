@@ -135,12 +135,12 @@ Elke vlucht visualiseren met een aparte lijn klinkt aantrekkelijk en zou technis
 Daarom besloot ik om alle vluchten naar dezelfde bestemming te groeperen en slechts één lijn per bestemming te tekenen. De dikte van de lijn werd bepaald door het aantal vluchten naar die specifieke locatie, wat een visueel overzicht gaf van drukke routes zonder de prestaties te beïnvloeden. 
 
 
-const lineWidthScale = d3.scaleLinear()
-    .domain([1, d3.max(Object.values(destinationCounts))]) // Van 1 vlucht naar het maximale aantal
-    .range([0.5, 5]); // Pas bereik aan voor lijndikte indien nodig
+`const lineWidthScale = d3.scaleLinear()`
+    `.domain([1, d3.max(Object.values(destinationCounts))]) // Van 1 vlucht naar het maximale aantal`
+    `.range([0.5, 5]); // Pas bereik aan voor lijndikte indien nodig`
 
-//atribuut bij de lijnen
-.attr("stroke-width", lineWidthScale(count)) // Gebruik de geschaalde waarde
+`//atribuut bij de lijnen`
+`.attr("stroke-width", lineWidthScale(count)) // Gebruik de geschaalde waarde`
 
 
 
