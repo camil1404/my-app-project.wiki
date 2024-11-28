@@ -10,3 +10,6 @@ Mijn eerste poging om verbinding te maken met de API bestond uit een simpel HTTP
 Toen ik eenmaal een respons van de API kreeg, werd ik geconfronteerd met nieuwe uitdagingen. De JSON-structuur van de respons was gedetailleerd en vereiste dat ik me goed verdiepte in hoe ik deze data kon verwerken. Daarnaast ontdekte ik dat de vluchtgegevens verdeeld waren over meerdere pagina’s, wat betekende dat ik een script moest schrijven om de paginatie af te handelen. Hierbij heb ik ook een rate-limit mechanisme toegevoegd om ervoor te zorgen dat ik niet te veel verzoeken in korte tijd verstuurde, wat tot blokkeringen had kunnen leiden.
 
 Vervolgens heb ik gewerkt aan het dynamisch weergeven van de opgehaalde vluchtgegevens op een HTML-pagina. Hiervoor heb ik een script geschreven dat de data overzichtelijk toont in een container op de pagina. Het was belangrijk om de gegevens leesbaar en visueel aantrekkelijk te maken, dus ik besteedde extra aandacht aan styling en het ontwerpen van een intuïtieve layout. Dit proces liet me ook zien hoe belangrijk foutafhandeling is, zodat gebruikers duidelijke feedback krijgen als er iets misgaat.
+
+
+## 
