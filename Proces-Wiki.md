@@ -66,6 +66,7 @@ De eerste uitdaging kwam bij het tekenen van de lijnen. Mijn initiële poging wa
 
 Om dit op te lossen, zorgde ik ervoor dat de lijnen eerst volledig op Schiphol begonnen, met zowel hun start- als eindpunt op dezelfde plek. Daarna gebruikte ik een transitie om de eindpunten naar de bestemmingen te laten bewegen. Hierbij heb ik een aangepaste overgangsfunctie toegepast met easeLinear, zodat de animatie vloeiend verliep. Tegelijkertijd implementeerde ik een schaal om de dikte van de lijnen aan te passen aan het aantal vluchten naar elke bestemming. Dit maakte de visualisatie niet alleen dynamisch maar ook informatief.
 '''bash'''
+
 function drawSimplePaths(svg) {
     if (!airportData || !flightData) return;
 
@@ -125,6 +126,7 @@ function drawSimplePaths(svg) {
         }
     });
 }
+
 '''
 ## optimalisatie
 
