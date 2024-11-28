@@ -7,6 +7,10 @@ Toen ik begon met het werken aan de Schiphol API, was mijn eerste stap om de doc
 
 Mijn eerste poging om verbinding te maken met de API bestond uit een simpel HTTPS GET-verzoek met JavaScript. Hier liep ik echter tegen verschillende obstakels aan. Zo kreeg ik aanvankelijk foutmeldingen omdat ik headers en queryparameters niet goed had ingesteld. Ook had ik te maken met CORS-beperkingen tijdens lokaal testen, wat mijn verzoeken blokkeerde. Door deze problemen te analyseren en te experimenteren met het toevoegen van correcte headers en configuraties, lukte het uiteindelijk om een succesvolle verbinding te maken.
 
+`const express = require("express");`
+`const axios = require("axios");`
+`const cors = require("cors");`
+
 https://webbrowsertools.com/test-cors/ (bron voor het debuggen van het CORS probleem) 
 
 
