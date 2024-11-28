@@ -31,6 +31,7 @@ Uiteindelijk kreeg ik het voor elkaar om de GeoJSON-gegevens correct in mijn web
 Ik wilde twee verschillende GeoJSON-bestanden combineren om een meer gedetailleerde en informatieve kaart te maken. Het eerste bestand bevatte de tekening van de wereld, een geometrische representatie van de continenten en landen, terwijl het tweede bestand een lijst van vliegvelden over de hele wereld bevatte, gepresenteerd als punten op de kaart.
 
 Mijn doel was om de wereldkaart als achtergrond te gebruiken en de vliegvelden als interactief laag bovenop die kaart te plaatsen. Dit zou de gebruikers in staat stellen om zowel de geografische indeling van de wereld te zien, als de locaties van de luchthavens te verkennen. Het combineren van deze twee bestanden was niet zo eenvoudig als het gewoon laden van de data. Ik moest ervoor zorgen dat de coördinaten van de vliegvelden precies overeenkwamen met de juiste locatie op de wereldkaart.
+Uiteindelijk heb ik voor nog extra interactiviteit ervoor gezorgd dat waar de gebruiker overheen hovert het land onder de muis een andere kleur krijgt.
 
 ## hover data toevoegen 
 
@@ -40,6 +41,14 @@ Om dit te bereiken, heb ik een hover-effect toegevoegd aan de landen op de kaart
 
 Daarnaast heb ik de positie van de tooltip dynamisch aangepast aan de muispositie met behulp van de pageX en pageY coördinaten. Hierdoor blijft de tooltip altijd dichtbij de cursor, zonder de kaart te blokkeren. Dit alles werkt samen om de interactie intuïtief te maken, waarbij de gebruiker met de muis over de landen en luchthavens kan bewegen om meer informatie te krijgen, zoals de lijst van luchthavens in dat specifieke land. Het was een vrij eenvoudige implementatie, maar het maakte de kaart een stuk meer interactief. 
 
+## Vluchten optellen
+Het doel was om inzichtelijk te maken hoeveel vluchten er vanuit Schiphol naar elk land gingen.
+
+Eerst haalde ik de vluchtgegevens op via de API, waarin voor elke vlucht de bestemming werd gegeven met een IATA-code. Deze data bevatte ook aanvullende informatie zoals de route en het aantal stops. Vervolgens heb ik de GeoJSON-data van de luchthavens ingeladen. Elk vliegveld in deze data was gekoppeld aan een land via eigenschappen zoals de IATA-code en de landnaam. Dit maakte het mogelijk om de bestemmingscodes van de vluchten te koppelen aan de luchthavens en uiteindelijk aan de landen.
+
+Daarna schreef ik een functie die alle bestemmingen in de vluchtdata doorliep. Voor elke bestemming controleerde de functie welke luchthaven in de GeoJSON-data overeenkwam met de IATA-code. Vervolgens keek ik naar het bijbehorende land van die luchthaven en verhoogde ik een teller voor dat land. Dit alles werd opgeslagen in een object waarin de landnamen als sleutel dienden en het totaal aantal vluchten als waarde werd opgeslagen.
+
+## 
 
 
 
