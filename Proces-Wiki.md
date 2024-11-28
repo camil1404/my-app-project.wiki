@@ -127,7 +127,7 @@ function drawSimplePaths(svg) {
     });
 }
 
-## optimalisatie
+## Optimalisatie
 Tijdens het ontwikkelen van de kaartvisualisatie maakte ik bewust de keuze om één lijn per bestemming te trekken in plaats van een lijn voor elke afzonderlijke vlucht. De reden hiervoor was simpel: prestaties.
 
 Elke vlucht visualiseren met een aparte lijn klinkt aantrekkelijk en zou technisch mogelijk zijn, maar het genereren van honderden of zelfs duizenden lijnen tegelijk bleek een enorme belasting voor de browser en de computer. Dit leidde niet alleen tot een merkbare vertraging, maar maakte de kaart ook onoverzichtelijk. Een teveel aan lijnen zorgde voor een chaotisch beeld waarin patronen en belangrijke routes moeilijk te onderscheiden waren.
