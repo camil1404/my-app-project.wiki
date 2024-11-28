@@ -7,6 +7,9 @@ Toen ik begon met het werken aan de Schiphol API, was mijn eerste stap om de doc
 
 Mijn eerste poging om verbinding te maken met de API bestond uit een simpel HTTPS GET-verzoek met JavaScript. Hier liep ik echter tegen verschillende obstakels aan. Zo kreeg ik aanvankelijk foutmeldingen omdat ik headers en queryparameters niet goed had ingesteld. Ook had ik te maken met CORS-beperkingen tijdens lokaal testen, wat mijn verzoeken blokkeerde. Door deze problemen te analyseren en te experimenteren met het toevoegen van correcte headers en configuraties, lukte het uiteindelijk om een succesvolle verbinding te maken.
 
+https://webbrowsertools.com/test-cors/ (bron voor het debuggen van het CORS probleem) 
+
+
 Toen ik eenmaal een respons van de API kreeg, werd ik geconfronteerd met nieuwe uitdagingen. De JSON-structuur van de respons was gedetailleerd en vereiste dat ik me goed verdiepte in hoe ik deze data kon verwerken. Daarnaast ontdekte ik dat de vluchtgegevens verdeeld waren over meerdere pagina’s, wat betekende dat ik een script moest schrijven om de paginatie af te handelen. Hierbij heb ik ook een rate-limit mechanisme toegevoegd om ervoor te zorgen dat ik niet te veel verzoeken in korte tijd verstuurde, wat tot blokkeringen had kunnen leiden.
 
 
@@ -48,7 +51,83 @@ Eerst haalde ik de vluchtgegevens op via de API, waarin voor elke vlucht de best
 
 Daarna schreef ik een functie die alle bestemmingen in de vluchtdata doorliep. Voor elke bestemming controleerde de functie welke luchthaven in de GeoJSON-data overeenkwam met de IATA-code. Vervolgens keek ik naar het bijbehorende land van die luchthaven en verhoogde ik een teller voor dat land. Dit alles werd opgeslagen in een object waarin de landnamen als sleutel dienden en het totaal aantal vluchten als waarde werd opgeslagen.
 
-## 
+## Dark mode
+De achtergrond van de kaart is aangepast naar een diepe, bijna zwarte kleur, terwijl de landen en andere elementen contrasterende tinten kregen. Zo wordt Nederland bijvoorbeeld geaccentueerd met een opvallende turquoise kleur, terwijl andere landen een subtiele donkere tint behouden. Dit zorgt ervoor dat belangrijke gebieden onmiddellijk opvallen zonder overweldigend te zijn. De luchthavens worden weergegeven als kleine paarse punten, die goed zichtbaar zijn op de donkere achtergrond.
+paars (vliegvelden)  - #bb86fc
+turquoise(Nederland_ - #03DAC5 
+landen kleur - #1F1B24
+
+## lijnen
+Het maken van de lijnen die Schiphol verbinden met de bestemmingsluchthavens was een uitdagend maar leerzaam proces. Het idee was om met D3.js dynamische lijnen te tekenen die vanuit Schiphol naar de locaties van de bestemmingen lopen. Hoewel het concept eenvoudig leek, liep ik tegen een aantal technische obstakels aan tijdens de implementatie.
+
+Eerst gebruikte ik de GeoJSON-data van de luchthavens om de coördinaten van de bestemmingen te achterhalen. Met D3’s geoMercator-projectie kon ik deze coördinaten omzetten naar pixelposities op de kaart. Schiphol kreeg een vaste coördinaat, terwijl de bestemmingen dynamisch werden berekend op basis van de vluchtdata.
+
+De eerste uitdaging kwam bij het tekenen van de lijnen. Mijn initiële poging was om eenvoudige SVG-lijnen te tekenen en deze met een standaard d3.transition()-animatie te laten groeien. Dit werkte echter niet zoals verwacht: de lijnen begonnen niet netjes vanaf Schiphol of bewogen op onvoorspelbare manieren. Na wat debugging realiseerde ik me dat de problemen vooral lagen in het werken met projectiecoördinaten en het combineren van animaties met de juiste data-binding.
+
+Om dit op te lossen, zorgde ik ervoor dat de lijnen eerst volledig op Schiphol begonnen, met zowel hun start- als eindpunt op dezelfde plek. Daarna gebruikte ik een transitie om de eindpunten naar de bestemmingen te laten bewegen. Hierbij heb ik een aangepaste overgangsfunctie toegepast met easeLinear, zodat de animatie vloeiend verliep. Tegelijkertijd implementeerde ik een schaal om de dikte van de lijnen aan te passen aan het aantal vluchten naar elke bestemming. Dit maakte de visualisatie niet alleen dynamisch maar ook informatief.
+'''bash'''
+function drawSimplePaths(svg) {
+    if (!airportData || !flightData) return;
+
+    // Schiphol's geprojecteerde coördinaten
+    const schipholProjected = projection(schipholCoords);
+
+    // Aggregaat vluchten op basis van bestemmings-IATA
+    const destinationCounts = {};
+    flightData.forEach(flight => {
+        const destinations = flight.route?.destinations || [];
+        if (destinations.length > 0) {
+            const destinationIATA = destinations[0];
+            if (!destinationCounts[destinationIATA]) {
+                destinationCounts[destinationIATA] = 0;
+            }
+            destinationCounts[destinationIATA]++;
+        }
+    });
+
+    // Schaal voor lijndikte
+    const lineWidthScale = d3.scaleLinear()
+        .domain([1, d3.max(Object.values(destinationCounts))])
+        .range([0.5, 5]); // Pas de range aan voor de gewenste dikte
+
+    // Teken de lijnen
+    Object.entries(destinationCounts).forEach(([destinationIATA, count]) => {
+        const destinationAirport = airportData.features.find(airport => airport.properties.iata === destinationIATA);
+
+        if (destinationAirport) {
+            const destinationCoords = destinationAirport.geometry.coordinates;
+            const destinationProjected = projection(destinationCoords);
+
+            if (schipholProjected && destinationProjected) {
+                const line = svg.append("line")
+                    .attr("x1", schipholProjected[0])
+                    .attr("y1", schipholProjected[1])
+                    .attr("x2", schipholProjected[0]) // Start bij Schiphol
+                    .attr("y2", schipholProjected[1]) // Start bij Schiphol
+                    .attr("stroke", "orange")
+                    .attr("stroke-width", lineWidthScale(count)) // Gebruik geschaalde dikte
+                    .attr("opacity", 0.7);
+
+                // Animeren van de lijn
+                line.transition()
+                    .duration(2000) // Duur van de animatie
+                    .ease(d3.easeLinear) // Linear animatie voor een vloeiend effect
+                    .attr("x2", destinationProjected[0]) // Eindpositie
+                    .attr("y2", destinationProjected[1]);
+
+                // Sla de lijnen op voor latere updates
+                lineElements.push({
+                    line,
+                    schiphol: schipholProjected,
+                    destination: destinationProjected
+                });
+            }
+        }
+    });
+}
+'''
+## optimalisatie
+
 
 
 
