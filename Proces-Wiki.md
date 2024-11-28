@@ -1,0 +1,46 @@
+Welcome to the my-app-project wiki!
+# Voor de TechTrack 
+Voor de techtrack begon was ik al bezig met data visualiseren van de Schiphol API. Dit wilde in doen om data te hebben voor het eerder deel van de minor information design(datavis). Wat ik allemaal hiervoor had gedaan staat ook beschreven in deze wiki.
+
+
+Toen ik begon met het werken aan de Schiphol API, was mijn eerste stap om de documentatie goed door te nemen en te begrijpen hoe de API functioneert. Dit hielp me om inzicht te krijgen in de benodigde endpoints, parameters en mogelijke beperkingen zoals authenticatievereisten. Het leek in eerste instantie vrij eenvoudig om vluchtgegevens op te halen, maar ik merkte al snel dat er meer bij kwam kijken, zoals het goed opzetten van een HTTPS-verzoek en het omgaan met bepaalde technische uitdagingen.
+
+Mijn eerste poging om verbinding te maken met de API bestond uit een simpel HTTPS GET-verzoek met JavaScript. Hier liep ik echter tegen verschillende obstakels aan. Zo kreeg ik aanvankelijk foutmeldingen omdat ik headers en queryparameters niet goed had ingesteld. Ook had ik te maken met CORS-beperkingen tijdens lokaal testen, wat mijn verzoeken blokkeerde. Door deze problemen te analyseren en te experimenteren met het toevoegen van correcte headers en configuraties, lukte het uiteindelijk om een succesvolle verbinding te maken.
+
+Toen ik eenmaal een respons van de API kreeg, werd ik geconfronteerd met nieuwe uitdagingen. De JSON-structuur van de respons was gedetailleerd en vereiste dat ik me goed verdiepte in hoe ik deze data kon verwerken. Daarnaast ontdekte ik dat de vluchtgegevens verdeeld waren over meerdere pagina’s, wat betekende dat ik een script moest schrijven om de paginatie af te handelen. Hierbij heb ik ook een rate-limit mechanisme toegevoegd om ervoor te zorgen dat ik niet te veel verzoeken in korte tijd verstuurde, wat tot blokkeringen had kunnen leiden.
+
+
+
+
+## Data connectie zichtbaar maken 
+
+Vervolgens heb ik gewerkt aan het dynamisch weergeven van de opgehaalde vluchtgegevens op een HTML-pagina. Hiervoor heb ik een script geschreven dat de data overzichtelijk toont in een container op de pagina. Het was belangrijk om de gegevens leesbaar en visueel aantrekkelijk te maken, dus ik besteedde extra aandacht aan styling en het ontwerpen van een intuïtieve layout. Dit proces liet me ook zien hoe belangrijk foutafhandeling is, zodat gebruikers duidelijke feedback krijgen als er iets misgaat.
+
+Elk van deze kaartjes was een apart HTML-element, vaak met een gestructureerd formaat zoals een <div>, waarop ik CSS toepaste om ze visueel aantrekkelijk te maken. Zo kreeg elke vlucht een eigen ‘blok’ op de pagina, en werd de informatie duidelijk gepresenteerd.
+# Tijdens de Tech-Track
+
+## GeoJson 
+
+Ik was al begonnen met experimenteren met de Geojson voordat we daar les van hebben gehad. Het proces begon met het ophalen van de juiste GeoJSON-gegevens, die coördinaten en andere geografische informatie bevatten. Ik wilde deze data gebruiken om locaties visueel weer te geven op de kaart.
+
+Het eerste obstakel was het begrijpen van de structuur van de GeoJSON-data, omdat het verschillende soorten geografische objecten bevat, zoals punten, lijnen en polygonen. Ik moest ervoor zorgen dat de data goed werd geladen en correct werd geïnterpreteerd door de kaartbibliotheek die ik gebruikte (D3.js).
+
+Uiteindelijk kreeg ik het voor elkaar om de GeoJSON-gegevens correct in mijn webapplicatie te integreren, waardoor de kaart interactief en werd voor de gebruiker. 
+
+## Twee GeoJson's combineren 
+Ik wilde twee verschillende GeoJSON-bestanden combineren om een meer gedetailleerde en informatieve kaart te maken. Het eerste bestand bevatte de tekening van de wereld, een geometrische representatie van de continenten en landen, terwijl het tweede bestand een lijst van vliegvelden over de hele wereld bevatte, gepresenteerd als punten op de kaart.
+
+Mijn doel was om de wereldkaart als achtergrond te gebruiken en de vliegvelden als interactief laag bovenop die kaart te plaatsen. Dit zou de gebruikers in staat stellen om zowel de geografische indeling van de wereld te zien, als de locaties van de luchthavens te verkennen. Het combineren van deze twee bestanden was niet zo eenvoudig als het gewoon laden van de data. Ik moest ervoor zorgen dat de coördinaten van de vliegvelden precies overeenkwamen met de juiste locatie op de wereldkaart.
+
+## hover data toevoegen 
+
+Ik wilde ervoor zorgen dat de juiste gegevens van de landen en vliegvelden getoond werden wanneer ik er met de muis overheen hoverde. Dit zou de gebruikerservaring verbeteren door interactieve informatie te bieden zonder dat ze hoeven te klikken.
+
+Om dit te bereiken, heb ik een hover-effect toegevoegd aan de landen op de kaart en aan de luchthavens. In de Svelte-component heb ik de on:mouseover- en on:mouseout-evenementen gebruikt voor de landen en luchthavens. Wanneer de gebruiker over een land hovert, wordt het land benoemd in een tooltip, en ik filterde de luchthavens die in dat land lagen. Deze luchthavens worden dan ook weergegeven in de tooltip, zodat de gebruiker direct ziet welke vliegvelden er binnen het geselecteerde land vallen.
+
+Daarnaast heb ik de positie van de tooltip dynamisch aangepast aan de muispositie met behulp van de pageX en pageY coördinaten. Hierdoor blijft de tooltip altijd dichtbij de cursor, zonder de kaart te blokkeren. Dit alles werkt samen om de interactie intuïtief te maken, waarbij de gebruiker met de muis over de landen en luchthavens kan bewegen om meer informatie te krijgen, zoals de lijst van luchthavens in dat specifieke land. Het was een vrij eenvoudige implementatie, maar het maakte de kaart een stuk meer interactief. 
+
+
+
+
+
