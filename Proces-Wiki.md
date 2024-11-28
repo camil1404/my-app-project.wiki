@@ -39,11 +39,11 @@ Ik wilde twee verschillende GeoJSON-bestanden combineren om een meer gedetaillee
 
 Mijn doel was om de wereldkaart als achtergrond te gebruiken en de vliegvelden als interactief laag bovenop die kaart te plaatsen. Dit zou de gebruikers in staat stellen om zowel de geografische indeling van de wereld te zien, als de locaties van de luchthavens te verkennen. Het combineren van deze twee bestanden was niet zo eenvoudig als het gewoon laden van de data. Ik moest ervoor zorgen dat de coördinaten van de vliegvelden precies overeenkwamen met de juiste locatie op de wereldkaart.
 Uiteindelijk heb ik voor nog extra interactiviteit ervoor gezorgd dat waar de gebruiker overheen hovert het land onder de muis een andere kleur krijgt.
-'''bash'''
+```
 // Load the geographical data and airport data
 const geoResponse = await fetch("/custom.geo.json");
 geoData = await geoResponse.json();
-'''
+```
 const airportResponse = await fetch("/airport.geojson");
 airportData = await airportResponse.json();
 
@@ -64,10 +64,11 @@ Daarna schreef ik een functie die alle bestemmingen in de vluchtdata doorliep. V
 
 ## Dark mode
 De achtergrond van de kaart is aangepast naar een diepe, bijna zwarte kleur, terwijl de landen en andere elementen contrasterende tinten kregen. Zo wordt Nederland bijvoorbeeld geaccentueerd met een opvallende turquoise kleur, terwijl andere landen een subtiele donkere tint behouden. Dit zorgt ervoor dat belangrijke gebieden onmiddellijk opvallen zonder overweldigend te zijn. De luchthavens worden weergegeven als kleine paarse punten, die goed zichtbaar zijn op de donkere achtergrond.
+```
 paars (vliegvelden)  - #bb86fc
 turquoise(Nederland_ - #03DAC5 
 landen kleur - #1F1B24
-
+```
 ## lijnen
 Het maken van de lijnen die Schiphol verbinden met de bestemmingsluchthavens was een uitdagend maar leerzaam proces. Het idee was om met D3.js dynamische lijnen te tekenen die vanuit Schiphol naar de locaties van de bestemmingen lopen. Hoewel het concept eenvoudig leek, liep ik tegen een aantal technische obstakels aan tijdens de implementatie.
 
@@ -77,7 +78,7 @@ De eerste uitdaging kwam bij het tekenen van de lijnen. Mijn initiële poging wa
 
 Om dit op te lossen, zorgde ik ervoor dat de lijnen eerst volledig op Schiphol begonnen, met zowel hun start- als eindpunt op dezelfde plek. Daarna gebruikte ik een transitie om de eindpunten naar de bestemmingen te laten bewegen. Hierbij heb ik een aangepaste overgangsfunctie toegepast met easeLinear, zodat de animatie vloeiend verliep. Tegelijkertijd implementeerde ik een schaal om de dikte van de lijnen aan te passen aan het aantal vluchten naar elke bestemming. Dit maakte de visualisatie niet alleen dynamisch maar ook informatief.
 
-
+```
 function drawSimplePaths(svg) {
     if (!airportData || !flightData) return;
 
@@ -137,7 +138,7 @@ function drawSimplePaths(svg) {
         }
     });
 }
-
+```
 ## Optimalisatie
 Tijdens het ontwikkelen van de kaartvisualisatie maakte ik bewust de keuze om één lijn per bestemming te trekken in plaats van een lijn voor elke afzonderlijke vlucht. De reden hiervoor was simpel: prestaties.
 
@@ -145,14 +146,14 @@ Elke vlucht visualiseren met een aparte lijn klinkt aantrekkelijk en zou technis
 
 Daarom besloot ik om alle vluchten naar dezelfde bestemming te groeperen en slechts één lijn per bestemming te tekenen. De dikte van de lijn werd bepaald door het aantal vluchten naar die specifieke locatie, wat een visueel overzicht gaf van drukke routes zonder de prestaties te beïnvloeden. 
 
+```
+const lineWidthScale = d3.scaleLinear()``
+    .domain([1, d3.max(Object.values(destinationCounts))]) // Van 1 vlucht naar het maximale aantal``
+    .range([0.5, 5]); // Pas bereik aan voor lijndikte indien nodig``
 
-`const lineWidthScale = d3.scaleLinear()`
-    `.domain([1, d3.max(Object.values(destinationCounts))]) // Van 1 vlucht naar het maximale aantal`
-    `.range([0.5, 5]); // Pas bereik aan voor lijndikte indien nodig`
-
-`//atribuut bij de lijnen`
-`.attr("stroke-width", lineWidthScale(count)) // Gebruik de geschaalde waarde`
-
+//atribuut bij de lijnen``
+.attr("stroke-width", lineWidthScale(count)) // Gebruik de geschaalde waarde``
+```
 
 
 
