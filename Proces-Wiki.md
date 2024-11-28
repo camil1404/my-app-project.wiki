@@ -5,12 +5,16 @@ Voor de techtrack begon was ik al bezig met data visualiseren van de Schiphol AP
 
 Toen ik begon met het werken aan de Schiphol API, was mijn eerste stap om de documentatie goed door te nemen en te begrijpen hoe de API functioneert. Dit hielp me om inzicht te krijgen in de benodigde endpoints, parameters en mogelijke beperkingen zoals authenticatievereisten. Het leek in eerste instantie vrij eenvoudig om vluchtgegevens op te halen, maar ik merkte al snel dat er meer bij kwam kijken, zoals het goed opzetten van een HTTPS-verzoek en het omgaan met bepaalde technische uitdagingen.
 
-Mijn eerste poging om verbinding te maken met de API bestond uit een simpel HTTPS GET-verzoek met JavaScript. Hier liep ik echter tegen verschillende obstakels aan. Zo kreeg ik aanvankelijk foutmeldingen omdat ik headers en queryparameters niet goed had ingesteld. Ook had ik te maken met CORS-beperkingen tijdens lokaal testen, wat mijn verzoeken blokkeerde. Door deze problemen te analyseren en te experimenteren met het toevoegen van correcte headers en configuraties, lukte het uiteindelijk om een succesvolle verbinding te maken.
+De Schiphol API is eigenlijk niet gebouwd voor eenvoudige JavaScript-aanroepen vanuit de browser. Dit komt doordat de API vaak beveiligingsmechanismen heeft die niet goed samenwerken met de CORS-beperkingen van browsers. Dit maakt het lastig om direct via JavaScript vanuit de browser data op te halen. Door een server als tussenstation in te stellen, kan ik de API op de juiste manier aanroepen, de benodigde headers toevoegen en de data vervolgens veilig naar mijn frontend sturen, zonder dat ik tegen deze beperkingen aanloop.
+### Node.js
+Ik heb een server opgezet met Node.js en Express om data van de Schiphol API op te halen. Dit was nodig omdat de API beveiligd is en alleen verzoeken accepteert met specifieke headers, zoals app_id en app_key. Bovendien liep ik tegen een probleem aan met CORS-beperkingen (Cross-Origin Resource Sharing), waardoor directe verzoeken vanuit de browser werden geblokkeerd.
 
-`const express = require("express");`
-`const axios = require("axios");`
-`const cors = require("cors");`
-
+Door een proxy-server te maken, kon ik deze beperkingen omzeilen. De server stuurt mijn verzoeken door naar de API, inclusief de vereiste headers, en retourneert de response naar mijn frontend. Op deze manier kan ik de vluchtgegevens die ik nodig heb correct ophalen en weergeven op mijn website.
+```
+const express = require("express");
+const axios = require("axios");
+const cors = require("cors");
+```
 https://webbrowsertools.com/test-cors/ (bron voor het debuggen van het CORS probleem) 
 
 
