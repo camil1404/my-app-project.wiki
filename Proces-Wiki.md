@@ -16,6 +16,8 @@ const axios = require("axios");
 const cors = require("cors");
 ```
 https://webbrowsertools.com/test-cors/ (bron voor het debuggen van het CORS probleem) 
+https://github.com/OzgurKarakas/Schiphol ( iemand anders die ook heeft gewerkt met de schiphol API en die tegen CORS aan liep)
+
 
 
 Toen ik eenmaal een respons van de API kreeg, werd ik geconfronteerd met nieuwe uitdagingen. De JSON-structuur van de respons was gedetailleerd en vereiste dat ik me goed verdiepte in hoe ik deze data kon verwerken. Daarnaast ontdekte ik dat de vluchtgegevens verdeeld waren over meerdere pagina’s, wat betekende dat ik een script moest schrijven om de paginatie af te handelen. Hierbij heb ik ook een rate-limit mechanisme toegevoegd om ervoor te zorgen dat ik niet te veel verzoeken in korte tijd verstuurde, wat tot blokkeringen had kunnen leiden.
